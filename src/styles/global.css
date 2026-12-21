@@ -4,7 +4,7 @@
   --color-surface: #f2ece3; /* ホバー時・面の背景 */
   --color-border: #e6dfd4; /* 罫線 */
   --color-text: #4a4541; /* 本文 */
-  --color-text-sub: #7a726a; /* 補足テキスト */
+  --color-text-sub: #635c55; /* 補足テキスト */
   --color-accent: #a8566a; /* アクセント（文字に使っても読める濃さ） */
   --color-accent-soft: #f6dde3; /* アクセントの淡い色（背景・マーカー用） */
   --color-sub-accent: #4c7358; /* 2色目（「個人開発」タグなど） */
@@ -60,7 +60,7 @@ body::before {
   background-image: url('../assets/imgs/bg_flower.jpg');
   background-size: cover;
   background-position: center;
-  opacity: 0.6;
+  opacity: 0.3;
 }
 
 ::selection {
