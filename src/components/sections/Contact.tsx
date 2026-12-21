@@ -1,4 +1,3 @@
-import { GithubIcon } from '@/components/ui/GithubIcon'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import type { Profile } from '@/types'
 
@@ -15,16 +14,6 @@ export function Contact({ profile }: { profile: Profile }) {
           <span aria-hidden="true"> →</span>
         </a>
       )}
-      <ul className={styles.snsList}>
-        {profile.sns.map((sns) => (
-          <li key={sns.url}>
-            <a href={sns.url} target="_blank" rel="noopener noreferrer">
-              {sns.name === 'GitHub' && <GithubIcon />}
-              {sns.name} ↗
-            </a>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }
