@@ -5,7 +5,7 @@ export type CmsImage = {
   height?: number
 }
 
-export type WorkGenre = 'work' | 'private'
+export type WorkGenre = 'work' | 'personal'
 
 export type WorkContent = {
   title: string

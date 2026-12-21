@@ -7,6 +7,8 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 
 import type { CmsImage } from '@/types'
 
+import styles from './ImageSlider.module.css'
+
 type Props = {
   images: CmsImage[]
   alt: string
@@ -28,6 +30,7 @@ export function ImageSlider({ images, alt }: Props) {
             alt={`${alt}（${i + 1}/${images.length}）`}
             width={image.width}
             height={image.height}
+            className={styles.image}
           />
         </SwiperSlide>
       ))}
