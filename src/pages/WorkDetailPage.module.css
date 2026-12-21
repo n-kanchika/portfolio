@@ -99,8 +99,3 @@
 .text :global(strong) {
   color: var(--color-text);
 }
-
-.text :global(a) {
-  color: var(--color-accent);
-  text-decoration: underline;
-}
