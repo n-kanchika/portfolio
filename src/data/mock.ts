@@ -59,6 +59,46 @@ export const mockSkills: Skill[] = [
     description: 'Vanilla JS・jQuery による機能実装、CKEditor のカスタマイズ',
     level: 4,
   },
+  {
+    id: 'react',
+    category: 'Frontend',
+    name: 'React',
+    startedAt: '2026-10',
+    description: 'コンポーネント設計、React Router（loader によるデータ取得）、CSS Modules',
+    level: 2,
+  },
+  {
+    id: 'typescript',
+    category: 'Frontend',
+    name: 'TypeScript',
+    startedAt: '2026-10',
+    description: 'CMS のフィールド構成と対応させた型定義',
+    level: 2,
+  },
+  {
+    id: 'vite',
+    category: 'Tools',
+    name: 'Vite',
+    startedAt: '2026-10',
+    description: 'React + TypeScript の開発環境・ビルド',
+    level: 2,
+  },
+  {
+    id: 'microcms',
+    category: 'Tools',
+    name: 'microCMS',
+    startedAt: '2026-10',
+    description: 'REST API でのコンテンツ取得、API の設計',
+    level: 2,
+  },
+  {
+    id: 'netlify',
+    category: 'Tools',
+    name: 'Netlify',
+    startedAt: '2026-10',
+    description: 'GitHub 連携による自動デプロイ、SPA のリダイレクト設定',
+    level: 2,
+  },
 ]
 
 export const mockProfile: Profile = {
