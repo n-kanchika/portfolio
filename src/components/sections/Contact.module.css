@@ -28,6 +28,9 @@
 }
 
 .snsList a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--color-text-sub);
   transition: color 0.2s;
 }
