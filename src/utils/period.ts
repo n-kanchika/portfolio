@@ -34,3 +34,34 @@ export const workPeriod = (startedAt?: string, endedAt?: string) => {
   if (!startedAt) return null
   return formatMonths(diffMonths(startedAt, endedAt ?? currentYearMonth()))
 }
+
+/** 一覧用：開始年と終了年。年を跨がなければ1つだけ返す */
+export const workYears = (startedAt?: string, endAt?: string) => {
+  const start = startedAt?.slice(0, 4)
+  const end = endAt?.slice(0, 4)
+  if (!start) return []
+  if (!end || start === end) return [start]
+  return [end, start]
+}
+
+/** 一覧用：作品ごとに表示する年を返す */
+export const yearLabels = (works: { startedAt?: string; endedAt?: string }[]) => {
+  const shown = new Set<string>()
+  const labels = [...works]
+    .reverse()
+    .map((work) => {
+      const years = workYears(work.startedAt, work.endedAt)
+      const labels = years.filter((year) => !shown.has(year))
+      labels.forEach((year) => shown.add(year))
+      return labels
+    })
+    .reverse()
+
+  // 先頭の作品のみ年を上に表示
+  const top = workYears(works[0]?.startedAt, works[0]?.endedAt)[0]
+  if (!top) return labels
+  return labels.map((years, i) => {
+    const rest = years.filter((year) => year !== top)
+    return i === 0 ? [top, ...rest] : rest
+  })
+}
