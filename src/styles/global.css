@@ -52,6 +52,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url('../assets/imgs/bg_flower.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+}
+
 ::selection {
   background: var(--color-accent-soft);
 }

@@ -120,6 +120,7 @@
 }
 
 .thumb {
+  position: relative;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-sm);
   overflow: hidden;

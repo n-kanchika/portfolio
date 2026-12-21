@@ -1,0 +1,18 @@
+/* 画像の上に背景色の半透明レイヤーを重ねて、写真を薄く見せる */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: inline-size; /* 文字サイズを画像の幅に合わせる */
+  background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+  pointer-events: none;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: clamp(0.75rem, 8cqi, 2.5rem); /* 一覧の小さいサムネイルから詳細の大きい画像まで */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}

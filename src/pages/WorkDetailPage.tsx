@@ -37,7 +37,7 @@ export function WorkDetailPage() {
       </header>
 
       <div className={styles.slider}>
-        <ImageSlider images={images} alt={work.title} />
+        <ImageSlider images={images} alt={work.title} sample={work.genre === 'work'} />
       </div>
 
       <dl className={styles.meta}>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 
+import { SampleOverlay } from '@/components/ui/SampleOverlay'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { WorkTag } from '@/components/ui/WorkTag'
 import type { Work } from '@/types'
@@ -49,6 +50,7 @@ export function Works({ works }: { works: Work[] }) {
               </div>
               <div className={styles.thumb}>
                 <img src={work.thumbnail.url} alt="" loading="lazy" width={800} height={500} />
+                {work.genre === 'work' && <SampleOverlay />}
               </div>
             </Link>
           </li>
