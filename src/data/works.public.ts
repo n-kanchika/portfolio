@@ -1,13 +1,55 @@
 import recruitImg from '@/assets/imgs/works/recruit.jpg'
 import shopSearchImg from '@/assets/imgs/works/shop_search.jpg'
+import shopSearch2Img from '@/assets/imgs/works/shop_search2.jpg'
 import type { Work } from '@/types'
 
 export const publicWorks: Work[] = [
   {
+    id: 'shop-search-design',
+    title: '新規店舗検索サイトの設計',
+    genre: 'work',
+    thumbnail: { url: shopSearch2Img },
+    startedAt: '2026-08',
+    endedAt: '2026-10',
+    team: 'PM 1名 / 実装者 5名',
+    roles: ['設計者'],
+    phases: ['詳細設計'],
+    duties: [
+      '既存サイトのコード値整理',
+      'メール配信基盤の選定',
+      '仕様書作成（28機能）',
+      'テーブル設計（担当分28テーブル）',
+      'マイグレーションファイル作成ツールの内製',
+    ],
+    tags: ['PHP（Laravel）'],
+    environment: ['PHP（Laravel）'],
+    contents: [
+      {
+        title: '内容',
+        text: `
+          <ul>
+            <li>既存サイトのコード値整理</li>
+            <li><strong>メール配信基盤の選定</strong><br>
+              送信量の試算、複数サービスの比較・コスト分析</li>
+            <li><strong>仕様書作成（28機能）</strong></li>
+            <li>テーブル設計（担当分28テーブル）</li>
+            <li><strong>マイグレーションファイル作成ツールの内製</strong></li>
+          </ul>`,
+      },
+      {
+        title: '開発環境・品質改善',
+        text: `
+          <ul>
+            <li>Excel の設計書からマイグレーションを自動生成する artisan コマンドを内製（転記ミスの排除と工数削減）</li>
+          </ul>`,
+      },
+    ],
+  },
+  {
     id: 'job-site',
     title: '求人サイトの開発',
     genre: 'work',
-    thumbnail: { url: recruitImg, width: 1600, height: 957 },
+    thumbnail: { url: recruitImg },
     startedAt: '2025-04',
     endedAt: '2026-08',
     team: 'PM 1名 / 実装者 3名',
@@ -116,7 +158,7 @@ export const publicWorks: Work[] = [
     id: 'layout-fix',
     title: '店舗検索ポータルサイト（2サイト）のHTML・CSS修正',
     genre: 'work',
-    thumbnail: { url: shopSearchImg, width: 1600, height: 957 },
+    thumbnail: { url: shopSearchImg },
     startedAt: '2025-02',
     endedAt: '2025-06',
     team: 'PM 1名 / 実装者 1名',
