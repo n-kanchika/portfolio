@@ -24,7 +24,7 @@
 }
 
 .intro {
-  max-width: 34ch;
+  max-width: 90%;
   margin-top: 20px;
   color: var(--color-text-sub);
   white-space: pre-wrap;
