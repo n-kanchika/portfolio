@@ -92,6 +92,7 @@
   font-weight: 600;
   line-height: 1.5;
   transition: color 0.2s;
+  color: var(--color-text);
 }
 
 .arrow {

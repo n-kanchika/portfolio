@@ -74,8 +74,12 @@ img {
 }
 
 a {
-  color: inherit;
+  color: var(--color-sub-accent);
   text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-accent);
 }
 
 ul,
