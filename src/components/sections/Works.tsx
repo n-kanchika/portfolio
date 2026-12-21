@@ -3,18 +3,33 @@ import { Link } from 'react-router'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { WorkTag } from '@/components/ui/WorkTag'
 import type { Work } from '@/types'
+import { yearLabels } from '@/utils/period'
 
 import styles from './Works.module.css'
 
 export function Works({ works }: { works: Work[] }) {
+  const labels = yearLabels(works)
+
   return (
     <section id="works">
       <SectionTitle number="01">Works</SectionTitle>
       <ul className={styles.list}>
-        {works.map((work) => (
-          <li key={work.id}>
+        {works.map((work, i) => (
+          <li key={work.id} className={styles.item}>
+            <div className={styles.timeline}>
+              {labels[i].length > 0 && (
+                <>
+                  <span className={styles.dot} aria-hidden="true" />
+                  <span className={styles.year}>
+                    {labels[i].map((year) => (
+                      <span key={year}>{year}</span>
+                    ))}
+                  </span>
+                </>
+              )}
+            </div>
+
             <Link to={`/works/${work.id}`} className={styles.row}>
-              <span className={styles.year}>{work.startedAt?.slice(0, 4)}</span>
               <div className={styles.body}>
                 <h3 className={styles.title}>
                   {work.title}
