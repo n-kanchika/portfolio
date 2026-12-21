@@ -11,6 +11,9 @@
   color: var(--color-accent);
 }
 
+/* <small> は初期状態がインラインで文字も一段小さくなるため、ブロックにして .footer と同じ大きさにそろえる */
 .copyright {
+  display: block;
   margin-top: 8px;
+  font-size: inherit;
 }

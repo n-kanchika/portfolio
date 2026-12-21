@@ -5,18 +5,18 @@ export function Footer({ name }: { name: string }) {
     <footer className={styles.footer}>
       <div className={styles.links}>
         当サイトの画像は
-        <a rel="noopener noreferrer" href="https://unsplash.com/">
+        <a target="_blank" rel="noopener noreferrer" href="https://unsplash.com/">
           Unsplash
         </a>
         、
-        <a rel="noopener noreferrer" href="https://www.photo-ac.com/">
+        <a target="_blank" rel="noopener noreferrer" href="https://www.photo-ac.com/">
           Photo AC
         </a>
         を利用しています。
       </div>
-      <div className={styles.copyright}>
+      <small className={styles.copyright}>
         &copy; {new Date().getFullYear()} {name}
-      </div>
+      </small>
     </footer>
   )
 }
