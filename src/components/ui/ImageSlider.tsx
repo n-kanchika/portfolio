@@ -8,13 +8,16 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import type { CmsImage } from '@/types'
 
 import styles from './ImageSlider.module.css'
+import { SampleOverlay } from './SampleOverlay'
 
 type Props = {
   images: CmsImage[]
   alt: string
+  /** イメージ写真のとき true。「Sample Image」を重ねる */
+  sample?: boolean
 }
 
-export function ImageSlider({ images, alt }: Props) {
+export function ImageSlider({ images, alt, sample = false }: Props) {
   return (
     <Swiper
       modules={[Navigation, Pagination, A11y]}
@@ -32,6 +35,7 @@ export function ImageSlider({ images, alt }: Props) {
             height={image.height}
             className={styles.image}
           />
+          {sample && <SampleOverlay />}
         </SwiperSlide>
       ))}
     </Swiper>
