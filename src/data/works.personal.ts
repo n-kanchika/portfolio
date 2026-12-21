@@ -1,8 +1,68 @@
 import atteImg from '@/assets/imgs/works/attendance.png'
+import portfolioImg from '@/assets/imgs/works/portfolio.jpg'
 import reseImg from '@/assets/imgs/works/rese.jpg'
 import type { Work } from '@/types'
 
 export const personalWorks: Work[] = [
+  {
+    id: 'portfolio',
+    title: 'ポートフォリオサイト制作',
+    genre: 'personal',
+    thumbnail: { url: portfolioImg },
+    startedAt: '2026-10',
+    team: '1名',
+    phases: ['基本設計', '詳細設計', '製造', 'テスト'],
+    tags: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'microCMS', 'Netlify'],
+    environment: [
+      'React 19',
+      'TypeScript 6',
+      'Vite 8',
+      'React Router 8（Data Router）',
+      'CSS Modules',
+      'Swiper',
+      'microCMS',
+      'Netlify',
+      'Docker（Node.js 24）',
+      'ESLint / Prettier / husky',
+    ],
+    repositoryUrl: 'https://github.com/n-kanchika/portfolio',
+    contents: [
+      {
+        title: '概要',
+        text: `
+          <ul>
+            <li>実務で担当した案件と個人開発の作品を、技術スタック・担当工程・チーム規模まで含めて伝えるためのポートフォリオサイトです（このサイト）。</li>
+            <li>実務では PHP（Laravel）が中心だったため、React + TypeScript でゼロから設計・実装し、フロントエンドの技術を実践的に身につけることも目的にしました。</li>
+            <li>サイト URL：<a href="https://nana-kanchika.netlify.app" target="_blank" rel="noopener noreferrer">https://nana-kanchika.netlify.app</a></li>
+          </ul>`,
+      },
+      {
+        title: '工夫した点',
+        text: `
+          <ul>
+            <li><strong>データ取得元の切り替え</strong><br>
+              環境変数があれば microCMS から、無ければモックデータから取得。画面側は取得元を意識しない作りにし、CMS を契約していない環境でもすぐに動かせるようにしました。</li>
+            <li><strong>React Router の loader によるデータ取得</strong><br>
+              表示前にデータを取得して、useEffect での fetch によるちらつきを無くしました。存在しない実績は 404 として共通のエラー画面を表示します。</li>
+            <li><strong>ナビゲーションの現在地表示</strong><br>
+              IntersectionObserver で表示中のセクションを検知し、scroll イベントを使わずにサイドバーの現在地をハイライトしています。</li>
+            <li><strong>期間・経験年数の自動計算</strong><br>
+              年月だけを持たせて「1年3ヶ月」のような表記に変換し、手動での更新を不要にしました。</li>
+            <li><strong>実績一覧のタイムライン表示</strong><br>
+              同じ年は1回だけ表示し、年を跨ぐ案件にも対応しています。</li>
+          </ul>`,
+      },
+      {
+        title: '開発環境・品質管理',
+        text: `
+          <ul>
+            <li>ESLint・Prettier を husky と lint-staged でコミット前に自動実行し、型チェックも行っています。</li>
+            <li>GitHub Flow でブランチを切り、Conventional Commits の形式でコミットしています。</li>
+            <li>Netlify と GitHub を連携し、main へのマージで自動デプロイしています。</li>
+          </ul>`,
+      },
+    ],
+  },
   {
     id: 'restaurant-reservation',
     title: '飲食店予約アプリ開発',
