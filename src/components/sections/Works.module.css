@@ -50,8 +50,16 @@
   transition: background 0.2s;
 }
 
-.item:hover .dot {
+.dot[data-active='true'] {
   background: var(--color-accent);
+}
+
+.year > span {
+  transition: color 0.2s;
+}
+
+.year > span[data-active='true'] {
+  color: var(--color-accent);
 }
 
 .year {

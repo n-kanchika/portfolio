@@ -10,21 +10,42 @@ export function useActiveSection(ids: string[], enabled: boolean) {
   useEffect(() => {
     if (!enabled) return
 
-    const observer = new IntersectionObserver(
+    const lastId = ids[ids.length - 1]
+    // 帯に入っているセクションと最後のセクションが全部見えているか
+    let bandId: string | null = null
+    let lastFullyVisible = false
+    const update = () => setActiveId(lastFullyVisible ? lastId : bandId)
+
+    // 40％〜50％の帯に入ったセクションを現在地とみなす
+    const bandObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id)
+          if (entry.isIntersecting) bandId = entry.target.id
         }
+        update()
       },
-      // 画面の上から 40%〜50% の帯に入ったセクションを「現在地」とみなす
       { rootMargin: '-40% 0px -50% 0px' },
+    )
+
+    // 最後のセクションは高さが足りず帯まで届かないことがあるので、全体が見えたら現在地にする
+    const lastObserver = new IntersectionObserver(
+      ([entry]) => {
+        lastFullyVisible = entry.intersectionRatio >= 0.99
+        update()
+      },
+      { threshold: 1 },
     )
 
     for (const id of ids) {
       const el = document.getElementById(id)
-      if (el) observer.observe(el)
+      if (el) bandObserver.observe(el)
     }
-    return () => observer.disconnect()
+    const lastEl = document.getElementById(lastId)
+    if (lastEl) lastObserver.observe(lastEl)
+    return () => {
+      bandObserver.disconnect()
+      lastObserver.disconnect()
+    }
   }, [ids, enabled])
 
   return enabled ? activeId : null
