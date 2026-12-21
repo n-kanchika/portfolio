@@ -4,4 +4,15 @@
   border-top: 1px solid var(--color-border);
   font-family: var(--font-label);
   color: var(--color-text-sub);
+  font-size: 0.8rem;
+}
+
+.links a:hover {
+  color: var(--color-accent);
+}
+
+.copyright {
+  display: block;
+  margin-top: 8px;
+  font-size: inherit;
 }

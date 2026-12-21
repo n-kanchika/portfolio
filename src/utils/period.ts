@@ -44,24 +44,12 @@ export const workYears = (startedAt?: string, endAt?: string) => {
   return [end, start]
 }
 
-/** 一覧用：作品ごとに表示する年を返す */
+/** 一覧用：作品ごとに表示する年を返す。年は同じ年のいちばん上の作品にだけ付ける */
 export const yearLabels = (works: { startedAt?: string; endedAt?: string }[]) => {
   const shown = new Set<string>()
-  const labels = [...works]
-    .reverse()
-    .map((work) => {
-      const years = workYears(work.startedAt, work.endedAt)
-      const labels = years.filter((year) => !shown.has(year))
-      labels.forEach((year) => shown.add(year))
-      return labels
-    })
-    .reverse()
-
-  // 先頭の作品のみ年を上に表示
-  const top = workYears(works[0]?.startedAt, works[0]?.endedAt)[0]
-  if (!top) return labels
-  return labels.map((years, i) => {
-    const rest = years.filter((year) => year !== top)
-    return i === 0 ? [top, ...rest] : rest
+  return works.map((work) => {
+    const years = workYears(work.startedAt, work.endedAt).filter((year) => !shown.has(year))
+    years.forEach((year) => shown.add(year))
+    return years
   })
 }

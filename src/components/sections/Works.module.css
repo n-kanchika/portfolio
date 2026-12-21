@@ -30,7 +30,7 @@
 }
 
 .item:last-child::before {
-  bottom: calc(100% - var(--dot-y));
+  bottom: 24px;
 }
 
 .timeline {

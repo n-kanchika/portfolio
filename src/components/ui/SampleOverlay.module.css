@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   container-type: inline-size; /* 文字サイズを画像の幅に合わせる */
-  background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 75%, transparent);
   pointer-events: none;
 }
 

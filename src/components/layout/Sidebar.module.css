@@ -24,7 +24,7 @@
 }
 
 .intro {
-  max-width: 34ch;
+  max-width: 90%;
   margin-top: 20px;
   color: var(--color-text-sub);
   white-space: pre-wrap;
@@ -80,6 +80,9 @@
 }
 
 .sns a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--color-text-sub);
   transition: color 0.2s;
 }
