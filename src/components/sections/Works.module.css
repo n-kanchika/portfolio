@@ -60,6 +60,7 @@
 
 .year > span[data-active='true'] {
   color: var(--color-accent);
+  font-weight: 700;
 }
 
 .year {

@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router'
 
-import { GithubIcon } from '@/components/ui/GithubIcon'
+import { SnsIcon } from '@/components/ui/SnsIcon'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import type { Profile } from '@/types'
 
@@ -49,7 +49,7 @@ export function Sidebar({ profile }: { profile: Profile }) {
         {profile.sns.map((sns) => (
           <li key={sns.url}>
             <a href={sns.url} target="_blank" rel="noopener noreferrer">
-              {sns.name === 'GitHub' && <GithubIcon />}
+              <SnsIcon name={sns.name} />
               {sns.name} ↗
             </a>
           </li>
