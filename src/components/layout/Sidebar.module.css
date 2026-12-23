@@ -110,4 +110,8 @@
   .navLine {
     display: none;
   }
+
+  .navNumber {
+    color: var(--color-accent);
+  }
 }
