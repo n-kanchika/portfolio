@@ -49,24 +49,6 @@
   transition: color 0.2s;
 }
 
-/* ホバー時の下線：幅0から中央を起点に左右へ伸ばす */
-.navLink::after {
-  content: '';
-  position: absolute;
-  bottom: 2px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transition: transform 0.25s;
-}
-
-.navLink:hover::after {
-  transform: scaleX(1);
-}
-
 .navNumber {
   font-family: var(--font-label);
   font-size: 0.75rem;
@@ -132,5 +114,23 @@
 
   .navNumber {
     color: var(--color-accent);
+  }
+
+  /* ホバー時の下線：幅0から中央を起点に左右へ伸ばす */
+  .navLink::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+
+  .navLink:hover::after {
+    transform: scaleX(1);
   }
 }
